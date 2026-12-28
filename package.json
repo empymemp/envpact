@@ -1,0 +1,63 @@
+{
+  "name": "envpact",
+  "version": "0.1.0",
+  "description": "Zero-dependency environment variable contract validator, secret leak guard, and TypeScript type generator for polyglot repositories.",
+  "keywords": [
+    "env",
+    "dotenv",
+    "environment-variables",
+    "config",
+    "validator",
+    "linter",
+    "secrets",
+    "security",
+    "sarif",
+    "github-action",
+    "typescript",
+    "cli",
+    "devops"
+  ],
+  "homepage": "https://github.com/empymemp/envpact#readme",
+  "bugs": {
+    "url": "https://github.com/empymemp/envpact/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/empymemp/envpact.git"
+  },
+  "license": "MIT",
+  "author": "empymemp",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "envpact": "./dist/bin/envpact.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.test-dist', { recursive: true, force: true }); })\"",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:build": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run test:build && node --test .test-dist/test/*.test.js",
+    "prepublishOnly": "npm run clean && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.2"
+  }
+}
